@@ -1,0 +1,13 @@
+{
+  "name": "Kristian Frroku – Logistics Operations",
+  "short_name": "KF Logistics",
+  "description": "Kristian Frroku – Logistics Operations, Coordination & Dispatch Professional.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
