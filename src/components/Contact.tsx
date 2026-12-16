@@ -9,23 +9,32 @@ interface ContactFormProps {
   onError: (msg: string) => void;
 }
 
+const validateForm = (data: FormData) => {
+  const next: Record<string, string> = {};
+  const name = String(data.get('name') ?? '').trim();
+  const email = String(data.get('email') ?? '').trim();
+  const message = String(data.get('message') ?? '').trim();
+
+  if (name.length < 2) next.name = 'Please enter your name.';
+  if (name.length > 100) next.name = 'Name must be 100 characters or fewer.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) next.email = 'Please enter a valid email address.';
+  if (message.length < 10) next.message = 'Message should be at least 10 characters.';
+  if (message.length > 5000) next.message = 'Message must be 5,000 characters or fewer.';
+  return next;
+};
+
+const inputCls = (hasError: boolean) =>
+  [
+    'w-full rounded-lg border bg-white px-4 py-3 text-sm text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400',
+    'focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:bg-slate-900/70 dark:text-slate-200',
+    hasError
+      ? 'border-red-400 dark:border-red-500'
+      : 'border-slate-300 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-600',
+  ].join(' ');
+
 function ContactForm({ onSuccess, onError }: ContactFormProps) {
   const [status, setStatus] = useState<FormStatus>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
-
-  const validate = (data: FormData) => {
-    const next: Record<string, string> = {};
-    const name = String(data.get('name') ?? '').trim();
-    const email = String(data.get('email') ?? '').trim();
-    const message = String(data.get('message') ?? '').trim();
-
-    if (name.length < 2) next.name = 'Please enter your name.';
-    if (name.length > 100) next.name = 'Name must be 100 characters or fewer.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) next.email = 'Please enter a valid email address.';
-    if (message.length < 10) next.message = 'Message should be at least 10 characters.';
-    if (message.length > 5000) next.message = 'Message must be 5,000 characters or fewer.';
-    return next;
-  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -33,7 +42,7 @@ function ContactForm({ onSuccess, onError }: ContactFormProps) {
 
     const form = e.currentTarget;
     const data = new FormData(form);
-    const validation = validate(data);
+    const validation = validateForm(data);
     setErrors(validation);
     if (Object.keys(validation).length > 0) return;
 
@@ -60,15 +69,6 @@ function ContactForm({ onSuccess, onError }: ContactFormProps) {
       window.clearTimeout(timeout);
     }
   };
-
-  const inputCls = (hasError: boolean) =>
-    [
-      'w-full rounded-lg border bg-white px-4 py-3 text-sm text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400',
-      'focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:bg-slate-900/70 dark:text-slate-200',
-      hasError
-        ? 'border-red-400 dark:border-red-500'
-        : 'border-slate-300 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-600',
-    ].join(' ');
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">

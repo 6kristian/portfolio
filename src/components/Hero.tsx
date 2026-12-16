@@ -34,7 +34,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-32 sm:px-6 sm:pt-36 lg:pb-20 lg:pt-44">
+      <div className="relative mx-auto grid max-w-6xl items-center px-4 pb-16 pt-32 sm:px-6 sm:pt-36 lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] lg:pb-20 lg:pt-44">
         <div className="animate-fade-in-up">
           <span className="inline-flex items-center gap-2 rounded-full border border-signal-500/30 bg-signal-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-emerald-700 dark:text-emerald-300 sm:text-sm">
             <span className="relative flex h-2 w-2">
@@ -91,6 +91,66 @@ export default function Hero() {
             <span className="inline-flex items-center gap-2">
               <Radio className="h-3.5 w-3.5 text-signal-500" /> Live fleet ops · Motive telematics
             </span>
+          </div>
+        </div>
+
+        <div className="dispatch-panel reveal mt-12 lg:mt-0" aria-label="Operations overview visualization">
+          <div className="rounded-2xl border border-slate-200/90 bg-white/90 p-4 shadow-2xl shadow-navy-950/10 backdrop-blur-xl lg:ml-auto lg:max-w-[430px] dark:border-slate-700/80 dark:bg-slate-900/80 dark:shadow-black/20">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-700">
+              <div>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">Operations overview</p>
+                <p className="mt-1 font-display text-sm font-bold text-navy-900 dark:text-white">Route optimization</p>
+              </div>
+              <span className="rounded-full bg-signal-500/10 px-2.5 py-1 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                VISUALIZATION
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 py-4">
+              <div className="rounded-xl bg-slate-50 px-3 py-3 dark:bg-slate-800/70">
+                <p className="font-mono text-xl font-bold text-navy-900 dark:text-white">06</p>
+                <p className="mt-1 text-[10px] font-medium text-slate-500 dark:text-slate-400">Routes coordinated</p>
+              </div>
+              <div className="rounded-xl bg-slate-50 px-3 py-3 dark:bg-slate-800/70">
+                <p className="font-mono text-xl font-bold text-navy-900 dark:text-white">15%</p>
+                <p className="mt-1 text-[10px] font-medium text-slate-500 dark:text-slate-400">Wait-time reduction</p>
+              </div>
+              <div className="rounded-xl bg-slate-50 px-3 py-3 dark:bg-slate-800/70">
+                <p className="font-mono text-xl font-bold text-emerald-600 dark:text-emerald-300">$40K</p>
+                <p className="mt-1 text-[10px] font-medium text-slate-500 dark:text-slate-400">Weekly revenue</p>
+              </div>
+            </div>
+
+            <div className="relative h-[250px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-navy-950">
+              <div className="dispatch-grid absolute inset-0" aria-hidden="true" />
+              <div className="absolute inset-x-5 top-5 flex items-center justify-between font-mono text-[9px] font-bold uppercase text-slate-400">
+                <span>Route optimization</span>
+                <span>TIR · AL</span>
+              </div>
+
+              <svg className="absolute inset-0 h-full w-full" viewBox="0 0 390 250" fill="none" aria-hidden="true">
+                <path d="M45 190C92 190 91 135 137 135C181 135 183 74 231 74C278 74 284 126 340 126" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="5 7" className="text-brand-500/60 dark:text-blue-400/70" />
+                <path d="M45 190C92 190 91 135 137 135C181 135 183 74 231 74" stroke="#10B981" strokeWidth="3" strokeLinecap="round" className="dispatch-route" />
+                <circle cx="45" cy="190" r="5" fill="#2563EB" />
+                <circle cx="137" cy="135" r="5" fill="#10B981" />
+                <circle cx="231" cy="74" r="5" fill="#2563EB" />
+                <circle cx="340" cy="126" r="5" fill="#94A3B8" />
+              </svg>
+
+              <div className="dispatch-truck absolute left-[3%] top-[72%] flex h-7 w-7 items-center justify-center rounded-full bg-brand-500 text-white shadow-lg shadow-brand-500/30">
+                <span className="text-[10px] font-bold">TR</span>
+              </div>
+
+              <div className="absolute bottom-4 left-4 right-4 rounded-lg border border-slate-200/80 bg-white/95 px-3 py-2 shadow-lg dark:border-slate-700 dark:bg-slate-900/95">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[9px] uppercase text-slate-400">Operations workflow</p>
+                    <p className="truncate text-xs font-bold text-navy-900 dark:text-white">Fleet visibility · Route coordination · Dispatch</p>
+                  </div>
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-signal-500" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

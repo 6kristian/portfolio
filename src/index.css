@@ -49,6 +49,40 @@
   @apply bg-navy-950/70 border-slate-800/60;
 }
 
+@keyframes dispatch-route-dash {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes dispatch-truck-route {
+  0% { transform: translate(0, 0); }
+  35% { transform: translate(92px, -55px); }
+  70% { transform: translate(186px, -116px); }
+  100% { transform: translate(0, 0); }
+}
+
+.dispatch-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.dispatch-route {
+  stroke-dasharray: 5 7;
+  animation: dispatch-route-dash 1.2s linear infinite;
+}
+
+.dispatch-truck {
+  animation: dispatch-truck-route 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dispatch-route,
+  .dispatch-truck {
+    animation: none;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;

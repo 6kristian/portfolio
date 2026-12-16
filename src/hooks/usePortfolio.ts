@@ -97,17 +97,21 @@ export function useCountUp(target: number, durationMs = 1600, decimals = 0) {
   return { ref, display };
 }
 
+const getSavedTheme = () => {
+  try {
+    return window.localStorage.getItem('kf-theme');
+  } catch {
+    return null;
+  }
+};
+
 /** Persisted dark/light theme with system-theme fallback. */
 export function useTheme() {
   const [dark, setDark] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    try {
-      const saved = window.localStorage.getItem('kf-theme');
-      if (saved === 'dark') return true;
-      if (saved === 'light') return false;
-    } catch {
-      // Storage can be unavailable in privacy-restricted contexts.
-    }
+    const saved = getSavedTheme();
+    if (saved === 'dark') return true;
+    if (saved === 'light') return false;
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
@@ -123,13 +127,7 @@ export function useTheme() {
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const onSystemThemeChange = (event: MediaQueryListEvent) => {
-      let saved = null;
-      try {
-        saved = window.localStorage.getItem('kf-theme');
-      } catch {
-        saved = null;
-      }
-      if (!saved) setDark(event.matches);
+      if (!getSavedTheme()) setDark(event.matches);
     };
 
     media.addEventListener('change', onSystemThemeChange);
