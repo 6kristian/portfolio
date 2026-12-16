@@ -24,13 +24,13 @@ export default function Certifications() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((cert, index) => (
+        {visible.map((cert) => (
           <article
             key={`${cert.provider}-${cert.name}`}
             className={`reveal group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-lg hover:shadow-brand-500/5 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-blue-500/40 ${
               expanded ? 'is-visible' : ''
             }`}
-            style={{ transitionDelay: `${(index % 6) * 50}ms` }}
+
           >
             <div className="flex items-start justify-between gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-500 dark:bg-blue-500/10 dark:text-blue-400">

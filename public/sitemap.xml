@@ -2,38 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://6kristian.github.io/Portfolio/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://6kristian.github.io/Portfolio/#impact</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://6kristian.github.io/Portfolio/privacy.html</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://6kristian.github.io/Portfolio/#capabilities</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://6kristian.github.io/Portfolio/#experience</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://6kristian.github.io/Portfolio/#education</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://6kristian.github.io/Portfolio/#contact</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://6kristian.github.io/Portfolio/terms.html</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>

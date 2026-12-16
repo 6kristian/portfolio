@@ -24,13 +24,13 @@ export default function Competencies() {
       </div>
 
       <div className="grid gap-5 md:grid-cols-3">
-        {COMPETENCIES.map((c, i) => {
+        {COMPETENCIES.map((c) => {
           const Icon = ICONS[c.icon] ?? Workflow;
           return (
             <article
               key={c.title}
               className="reveal group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-brand-500/5 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-blue-500/30"
-              style={{ transitionDelay: `${i * 80}ms` }}
+
             >
               <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 text-brand-500 transition-colors duration-300 group-hover:bg-brand-500 group-hover:text-white dark:bg-blue-500/10 dark:text-blue-400 dark:group-hover:bg-blue-500 dark:group-hover:text-white">
                 <Icon className="h-6 w-6" />

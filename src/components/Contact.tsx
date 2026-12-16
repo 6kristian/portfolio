@@ -20,8 +20,10 @@ function ContactForm({ onSuccess, onError }: ContactFormProps) {
     const message = String(data.get('message') ?? '').trim();
 
     if (name.length < 2) next.name = 'Please enter your name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = 'Please enter a valid email address.';
+    if (name.length > 100) next.name = 'Name must be 100 characters or fewer.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) next.email = 'Please enter a valid email address.';
     if (message.length < 10) next.message = 'Message should be at least 10 characters.';
+    if (message.length > 5000) next.message = 'Message must be 5,000 characters or fewer.';
     return next;
   };
 
@@ -36,11 +38,16 @@ function ContactForm({ onSuccess, onError }: ContactFormProps) {
     if (Object.keys(validation).length > 0) return;
 
     setStatus('sending');
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
+      if (String(data.get('_honey') ?? '').trim()) throw new Error('Invalid submission');
+
       const res = await fetch(FORMSPREE_URL, {
         method: 'POST',
         body: data,
         headers: { Accept: 'application/json' },
+        signal: controller.signal,
       });
       if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
       form.reset();
@@ -49,6 +56,8 @@ function ContactForm({ onSuccess, onError }: ContactFormProps) {
     } catch {
       setStatus('error');
       onError('Something went wrong sending your message. Please try again or email me directly.');
+    } finally {
+      window.clearTimeout(timeout);
     }
   };
 
@@ -70,15 +79,15 @@ function ContactForm({ onSuccess, onError }: ContactFormProps) {
           <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             Name
           </label>
-          <input id="name" name="name" type="text" placeholder="Your name" className={inputCls(!!errors.name)} />
-          {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name}</p>}
+          <input id="name" name="name" type="text" required maxLength={100} autoComplete="name" placeholder="Your name" aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} className={inputCls(!!errors.name)} />
+          {errors.name && <p id="name-error" className="mt-1 text-xs text-red-500">{errors.name}</p>}
         </div>
         <div>
           <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             Email
           </label>
-          <input id="email" name="email" type="email" placeholder="you@company.com" className={inputCls(!!errors.email)} />
-          {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email}</p>}
+          <input id="email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@company.com" aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-error' : undefined} className={inputCls(!!errors.email)} />
+          {errors.email && <p id="email-error" className="mt-1 text-xs text-red-500">{errors.email}</p>}
         </div>
       </div>
 
@@ -90,10 +99,15 @@ function ContactForm({ onSuccess, onError }: ContactFormProps) {
           id="message"
           name="message"
           rows={5}
+          required
+          maxLength={5000}
+          autoComplete="off"
           placeholder="Tell me about the role or operation you're hiring for..."
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? 'message-error' : undefined}
           className={`${inputCls(!!errors.message)} resize-none`}
         />
-        {errors.message && <p className="mt-1 text-xs text-red-500">{errors.message}</p>}
+        {errors.message && <p id="message-error" className="mt-1 text-xs text-red-500">{errors.message}</p>}
       </div>
 
       <button
@@ -185,7 +199,7 @@ export default function Contact({ onToast }: ContactProps) {
           <a
             href={LINKEDIN_URL}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="group flex w-full items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-500/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-blue-500/40"
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-500 dark:bg-blue-500/10 dark:text-blue-400">
@@ -227,7 +241,8 @@ export default function Contact({ onToast }: ContactProps) {
 export function Toast({ message, type, onClose }: { message: string; type: 'success' | 'error'; onClose: () => void }) {
   return (
     <div
-      role="status"
+      role={type === 'error' ? 'alert' : 'status'}
+      aria-live={type === 'error' ? 'assertive' : 'polite'}
       className={`no-print fixed bottom-6 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-3 rounded-xl px-5 py-3 text-sm font-medium text-white shadow-xl animate-fade-in-up ${
         type === 'success' ? 'bg-signal-500' : 'bg-red-500'
       }`}

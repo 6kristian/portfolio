@@ -40,7 +40,7 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
         <a
           href="#home"
           className={`font-display text-sm font-bold tracking-tight transition-colors ${
-            scrolled ? 'text-slate-900 dark:text-white' : 'text-white'
+            scrolled ? 'text-slate-900 dark:text-white' : 'text-navy-950 dark:text-white'
           }`}
         >
           KF <span className="text-slate-400 font-medium">/ Logistics Ops</span>
@@ -60,11 +60,13 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
         <div className="flex items-center gap-2">
           <button
             onClick={onToggleTheme}
-            aria-label="Toggle dark mode"
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={dark}
             className={`rounded-lg p-2 transition-colors ${
               scrolled
                 ? 'text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
-                : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                : 'text-slate-600 hover:bg-slate-900/5 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white'
             }`}
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -75,7 +77,7 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
             className={`hidden items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors sm:flex ${
               scrolled
                 ? 'bg-brand-500 text-white hover:bg-brand-600'
-                : 'bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20'
+                : 'border border-slate-300 bg-white text-navy-950 shadow-sm hover:bg-slate-50 dark:border-white/20 dark:bg-white/10 dark:text-white dark:ring-1 dark:ring-white/20 dark:hover:bg-white/20'
             }`}
           >
             <Download className="h-4 w-4" />
@@ -84,8 +86,10 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
             className={`rounded-lg p-2 md:hidden ${
-              scrolled ? 'text-slate-700 dark:text-slate-300' : 'text-white'
+              scrolled ? 'text-slate-700 dark:text-slate-300' : 'text-navy-950 dark:text-white'
             }`}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -94,7 +98,7 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
       </nav>
 
       {open && (
-        <div className="glass border-t border-slate-200/60 px-4 pb-4 pt-2 md:hidden dark:border-slate-800/60">
+        <div id="mobile-navigation" className="glass border-t border-slate-200/60 px-4 pb-4 pt-2 md:hidden dark:border-slate-800/60">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}

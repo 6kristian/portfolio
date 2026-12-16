@@ -1,5 +1,5 @@
-/* Kristian Frroku portfolio – offline shell cache */
-const CACHE = 'kf-portfolio-v2';
+/* Kristian Frroku portfolio - offline shell cache */
+const CACHE = 'kf-portfolio-v4';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -18,9 +18,9 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const fetched = fetch(request)
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
@@ -28,8 +28,20 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => cached);
-      return cached || fetched;
-    })
+        .catch(() => caches.match(request).then((cached) => cached || caches.match('./')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request))
   );
 });

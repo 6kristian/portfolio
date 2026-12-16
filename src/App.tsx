@@ -13,9 +13,10 @@ function Footer() {
     <footer className="border-t border-slate-200 py-8 dark:border-slate-800">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-slate-500 sm:flex-row sm:px-6 dark:text-slate-400">
         <p>© 2026 Kristian Frroku. All rights reserved.</p>
-        <p className="font-mono text-xs">
-          Logistics Operations · Coordination · Dispatch
-        </p>
+        <div className="flex items-center gap-4 font-mono text-xs">
+          <a href="./privacy.html" className="transition-colors hover:text-slate-900 dark:hover:text-white">Privacy</a>
+          <a href="./terms.html" className="transition-colors hover:text-slate-900 dark:hover:text-white">Terms</a>
+        </div>
       </div>
     </footer>
   );
