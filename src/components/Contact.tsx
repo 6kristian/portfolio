@@ -163,8 +163,13 @@ export default function Contact({ onToast }: ContactProps) {
 
       <div className="grid gap-10 lg:grid-cols-5">
         <div className="space-y-4 lg:col-span-2">
-          <button
-            onClick={copyEmail}
+          <a
+            href={`mailto:${EMAIL}`}
+            onClick={(event) => {
+              event.preventDefault();
+              void copyEmail();
+              window.location.href = `mailto:${EMAIL}`;
+            }}
             className="group flex w-full items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-500/40 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-blue-500/40"
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-500 dark:bg-blue-500/10 dark:text-blue-400">
@@ -181,7 +186,7 @@ export default function Contact({ onToast }: ContactProps) {
             ) : (
               <Copy className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-brand-500" />
             )}
-          </button>
+          </a>
 
           <a
             href={`tel:${PHONE.replace(/\s/g, '')}`}

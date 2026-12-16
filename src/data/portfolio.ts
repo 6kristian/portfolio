@@ -160,6 +160,7 @@ export const CERTIFICATIONS: Certification[] = [
 export const EDUCATION = {
   degree: 'Bachelor in Information Technology',
   school: 'Mediterranean University of Albania',
+  status: 'Graduation or expected year not listed',
 };
 
 export const NAV_ITEMS = [

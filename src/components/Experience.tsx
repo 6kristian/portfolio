@@ -143,6 +143,7 @@ export default function Experience() {
                 {EDUCATION.degree}
               </h3>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{EDUCATION.school}</p>
+              <p className="mt-1 font-mono text-xs text-slate-400">{EDUCATION.status}</p>
             </div>
           </div>
         </div>

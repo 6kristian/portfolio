@@ -80,6 +80,10 @@ export default function Hero() {
             </a>
           </div>
 
+          <p className="mt-5 font-mono text-xs text-slate-500 sm:text-sm">
+            Albanian (Native) · English (Fluent)
+          </p>
+
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-slate-500 sm:text-sm">
             <span className="inline-flex items-center gap-2">
               <MapPin className="h-3.5 w-3.5 text-brand-500" /> Tiranë, Albania · Remote-friendly
@@ -92,7 +96,12 @@ export default function Hero() {
       </div>
 
       <div id="impact" className="relative scroll-mt-20 border-t border-slate-200 bg-slate-100/80 dark:border-slate-800/80 dark:bg-navy-900/60">
-        <div className="mx-auto grid max-w-6xl gap-4 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+        <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-brand-500 dark:text-blue-400">
+            01 · Impact
+          </p>
+        </div>
+        <div className="mx-auto grid max-w-6xl gap-4 px-4 pb-10 pt-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           {KPIS.map((kpi) => (
             <KpiCard key={kpi.label} kpi={kpi} />
           ))}

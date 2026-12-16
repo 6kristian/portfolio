@@ -72,8 +72,9 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
           <a
-            href="./Kristian_Frroku.pdf"
-            download
+            href="./Kristian_Frroku_Logistics_CV_2026.pdf"
+            download="Kristian_Frroku_Logistics_CV_2026.pdf"
+            aria-label="Download Kristian Frroku logistics CV"
             className={`hidden items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors sm:flex ${
               scrolled
                 ? 'bg-brand-500 text-white hover:bg-brand-600'
@@ -114,8 +115,9 @@ export default function Navbar({ dark, onToggleTheme }: NavbarProps) {
             </a>
           ))}
           <a
-            href="./Kristian_Frroku.pdf"
-            download
+            href="./Kristian_Frroku_Logistics_CV_2026.pdf"
+            download="Kristian_Frroku_Logistics_CV_2026.pdf"
+            aria-label="Download Kristian Frroku logistics CV"
             onClick={() => setOpen(false)}
             className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-3 py-2.5 text-sm font-semibold text-white"
           >
